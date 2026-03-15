@@ -19,7 +19,7 @@ To keep the system modular and scalable, we will divide the database into distin
 
 #### 1. Infrastructure & Access Domain
 
-* **`Branch`**
+### Branch
 * `Branch_ID` (Primary Key, UUID/INT)
 * `Branch_Code` (String, e.g., 'ABM-001')
 * `Branch_Name` (String, e.g., 'Abma Branch')
@@ -27,7 +27,7 @@ To keep the system modular and scalable, we will divide the database into distin
 * `Phone_Number` (String)
 
 
-* **`Employee`**
+### Employee
 * `Employee_ID` (Primary Key)
 * `Branch_ID` (Foreign Key)
 * `First_Name` (String)
@@ -40,7 +40,7 @@ To keep the system modular and scalable, we will divide the database into distin
 
 #### 2. Customer Domain
 
-* **`Customer`**
+### Customer
 * `Customer_ID` (Primary Key)
 * `First_Name` (String)
 * `Last_Name` (String)
@@ -55,7 +55,7 @@ To keep the system modular and scalable, we will divide the database into distin
 
 #### 3. Core Banking Domain
 
-* **`Account`**
+### Account
 * `Account_ID` (Primary Key)
 * `Customer_ID` (Foreign Key)
 * `Branch_ID` (Foreign Key)
@@ -67,7 +67,7 @@ To keep the system modular and scalable, we will divide the database into distin
 * `Created_At` (Timestamp)
 
 
-* **`Transaction`**
+### Transaction
 * `Transaction_ID` (Primary Key)
 * `Account_ID` (Foreign Key)
 * `Transaction_Type` (String - 'Deposit', 'Withdrawal', 'Transfer')
@@ -80,7 +80,7 @@ To keep the system modular and scalable, we will divide the database into distin
 
 #### 4. Lending Domain (Optional but Recommended)
 
-* **`Loan`**
+### Loan
 * `Loan_ID` (Primary Key)
 * `Customer_ID` (Foreign Key)
 * `Principal_Amount` (Decimal)
