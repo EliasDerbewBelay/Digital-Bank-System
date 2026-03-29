@@ -1,7 +1,7 @@
 # Bank Management System Database Proposal
 
 ## 📌 Project Overview
-This project presents a comprehensive logical database design for a modern, feature-rich **Bank Management System**[cite: 24]. The architecture is engineered to support core banking operations alongside advanced digital banking features[cite: 25]. The database schema is fully normalized to **Boyce-Codd Normal Form (BCNF)** to ensure zero data redundancy and eliminate anomalies while maintaining high performance and scalability.
+This project presents a comprehensive logical database design for a modern, feature-rich **Bank Management System**. The architecture is engineered to support core banking operations alongside advanced digital banking features. The database schema is fully normalized to **Boyce-Codd Normal Form (BCNF)** to ensure zero data redundancy and eliminate anomalies while maintaining high performance and scalability.
 
 ### Key Features Supported
 * **Organizational Hierarchy:** Multi-branch mapping with distinct departments and self-referential employee reporting lines.
@@ -9,7 +9,7 @@ This project presents a comprehensive logical database design for a modern, feat
 * **Financial Operations:** Multi-currency accounts and transaction processing.
 * **Loan Lifecycle:** End-to-end management from application to approval, including collateral tracking and EMI repayment schedules.
 * **Digital Access:** Internet and mobile banking portals with Role-Based Access Control (RBAC) and Two-Factor Authentication (2FA) support.
-* **Card & Asset Network:** ATM network monitoring and complete debit/credit card lifecycle tracking[cite: 38, 40, 44, 45].
+* **Card & Asset Network:** ATM network monitoring and complete debit/credit card lifecycle tracking.
 * **Security & Compliance:** Full audit trails logging actions by user ID, entity affected, IP addresses, and timestamps.
 
 ---
@@ -22,8 +22,8 @@ The schema translates complex banking rules into precise relational tables:
 | Entity | Primary Key | Key Attributes | Notes |
 | :--- | :--- | :--- | :--- |
 | **Branch** | `BranchID` | BranchCode (UK), BranchName, IsHeadOffice | Supports head office & regional setups |
-| **Department** | `DepartmentID` | DepartmentName, BranchID (FK) [cite: 44] | Organizational hierarchy  |
-| **Employee** | `EmployeeID` | FirstName, Salary, DepartmentID (FK), ManagerID (FK) [cite: 44] | Self-referential hierarchy |
+| **Department** | `DepartmentID` | DepartmentName, BranchID (FK) | Organizational hierarchy  |
+| **Employee** | `EmployeeID` | FirstName, Salary, DepartmentID (FK), ManagerID (FK) | Self-referential hierarchy |
 | **Customer** | `CustomerID` | CustomerType, KYCStatus, Risk Profile, NationalID (UK) | Supports KYC compliance |
 | **Account** | `AccountID` | Account Number (UK), AccountType, Currency, Balance | Multi-currency support |
 | **Transaction** | `TransactionID` | TransactionType, Amount, AccountID (FK), To AccountID  | Full audit-ready history |
